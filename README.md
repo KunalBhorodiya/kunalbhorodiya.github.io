@@ -36,7 +36,7 @@ A new entry automatically appears in the showcase, filters, project pagination a
 
 1. Edit the `profile` block at the top of `src/data/portfolio.ts` to update your name, title, location, bio, career summary, interests, and contact links. Email links use the `mailto:` format.
 2. Add a photo to `public/images/profile/`. For example, save `portrait.webp` there and set `photo: '/images/profile/portrait.webp'` in the `profile` block. The same photo appears on Home and About. A portrait-oriented image works best in the 4:5 frame.
-3. Store your résumé PDF under `public/documents/` and set `profile.resume` to its URL path. Empty contact and résumé values render as labeled placeholders.
+3. Store your resume PDF under `public/documents/` and set `profile.resume` to its URL path. Empty contact and resume values render as labeled placeholders.
 
 The same file contains the editable experience and skills lists.
 
@@ -47,4 +47,4 @@ Set `SITE_URL` to the public origin before building to generate absolute canonic
 - **GitHub Pages** — Use Node 24, run `npm ci` and `npm run build`, then upload `dist/` as the GitHub Pages artifact through GitHub Actions. For a repository site, set `SITE_URL=https://OWNER.github.io` and `BASE_PATH=/REPOSITORY/`. Omit `BASE_PATH` for a root site or custom domain served at the root. Select GitHub Actions as the Pages source.
 - **Vercel** — Import the repository, select Astro, choose Node 24, and use `npm run build` with `dist` as the output directory. Leave `BASE_PATH` unset for root hosting. Set `SITE_URL` explicitly if using a preferred custom canonical domain.
 
-Project media, résumé and contact links should be reviewed before publication. Only use material approved for public release.
+Project media, resume and contact links should be reviewed before publication. Only use material approved for public release.
