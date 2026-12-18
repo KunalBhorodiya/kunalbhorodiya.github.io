@@ -1,0 +1,12 @@
+---
+import { skills } from '../data/portfolio';
+---
+<section class="shell section" aria-labelledby="skills-title">
+  <h2 class="section-title" id="skills-title">Technical skills<span>.</span></h2>
+  <div class="skills-grid">
+    {Object.entries(skills).map(([label, items]) => <div class="skill-group" data-reveal>
+      <h3>{label}</h3>
+      <ul class="tags" role="list">{items.map((item) => <li>{item}</li>)}</ul>
+    </div>)}
+  </div>
+</section>

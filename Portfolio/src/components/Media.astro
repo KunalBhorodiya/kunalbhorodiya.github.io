@@ -1,0 +1,28 @@
+---
+import { asset } from '../data/projects';
+interface Props {
+  media?: {
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+    variants?: { src: string; width: number }[];
+  };
+  label?: string;
+  priority?: boolean;
+  tone?: number;
+  sizes?: string;
+}
+const { media, label = 'Project media placeholder', priority = false, tone = 1, sizes = '(max-width: 700px) calc(100vw - 36px), min(90vw, 1260px)' } = Astro.props;
+const srcset = media?.variants?.length
+  ? [...media.variants, media].map(({ src, width }) => asset(src) + ' ' + width + 'w').join(', ')
+  : undefined;
+---
+{media ? (
+  <img class="project-media" src={asset(media.src)} srcset={srcset} sizes={srcset ? sizes : undefined} alt={media.alt} width={media.width} height={media.height} loading={priority ? 'eager' : 'lazy'} decoding="async" />
+) : (
+  <div class="project-media media-placeholder" data-tone={tone % 4} role="img" aria-label={label}>
+    <div class="media-frame" aria-hidden="true"><i></i><i></i><i></i></div>
+    <span>{label}</span>
+  </div>
+)}

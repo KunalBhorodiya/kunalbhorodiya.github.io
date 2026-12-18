@@ -1,0 +1,14 @@
+---
+import { profile } from '../data/portfolio';
+import Resume from './Resume.astro';
+import SocialLinks from './SocialLinks.astro';
+---
+<section id="contact" class="contact" aria-labelledby="contact-title">
+  <div class="shell section">
+    <p class="eyebrow section-label">Contact</p>
+    <h2 class="section-title" id="contact-title">Let’s work together<span>.</span></h2>
+    <p class="intro">{profile.availability}</p>
+    <SocialLinks showEmailAddress />
+    <Resume />
+  </div>
+</section>

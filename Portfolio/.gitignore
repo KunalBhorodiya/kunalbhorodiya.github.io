@@ -1,0 +1,10 @@
+node_modules/
+.npm-cache/
+.local-tools/
+dist/
+.astro/
+.vercel/
+.env*
+!.env.example
+PP.png
+/Kunal_Bhorodiya_Resume.pdf

@@ -1,0 +1,22 @@
+---
+import { experience } from '../data/portfolio';
+---
+<section id="experience" class="shell section" aria-labelledby="experience-title">
+  <p class="eyebrow section-label">Career</p>
+  <h2 class="section-title" id="experience-title">Experience<span>.</span></h2>
+  <div class="timeline">
+    {experience.map((item) => <article class="experience-row" data-reveal>
+      <p class="eyebrow">{item.period || 'Employment period pending'}</p>
+      <div>
+        <h3>{item.company}</h3>
+        <p>{item.title || 'Job title pending'}</p>
+        <dl>
+          {([
+            ['Responsibilities', item.responsibilities], ['Projects', item.projects],
+            ['Technologies', item.technologies], ['Achievements', item.achievements],
+          ] as const).map(([label, values]) => <div><dt>{label}</dt><dd>{values?.join(' · ') || 'Pending'}</dd></div>)}
+        </dl>
+      </div>
+    </article>)}
+  </div>
+</section>

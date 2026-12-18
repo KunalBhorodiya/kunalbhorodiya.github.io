@@ -1,0 +1,42 @@
+---
+import Site from '../layouts/Site.astro';
+import Resume from '../components/Resume.astro';
+import Contact from '../components/Contact.astro';
+import ProfilePortrait from '../components/ProfilePortrait.astro';
+import { education, profile } from '../data/portfolio';
+import { asset } from '../data/projects';
+---
+<Site title="About Me" image={profile.photo}>
+  <article class="shell section">
+    <p class="eyebrow section-label">About Me</p>
+    <h1 class="section-title">{profile.name}<span>.</span></h1>
+    <div class="about-grid">
+      <ProfilePortrait />
+      <div class="about-copy">
+        <h2>{profile.title}</h2>
+        {profile.location && <p>{profile.location}</p>}
+        <p>{profile.introduction}</p>
+        <h2>Development philosophy</h2>
+        <p>{profile.philosophy}</p>
+        <h2>Career experience</h2>
+        <p>{profile.careerSummary} <a class="text-link" href={asset('/#experience')}>View experience</a></p>
+        <h2>Education</h2>
+        <ul class="grid gap-3">
+          {education.map(({ degree, institution, location, period }) => (
+            <li>
+              <strong>{degree}</strong><br />
+              {institution}, {location}<br />
+              {period}
+            </li>
+          ))}
+        </ul>
+        <h2>Technical interests</h2>
+        <p>{profile.interests}</p>
+        <h2>Current learning goals</h2>
+        <p>{profile.learning || 'Learning goals pending.'}</p>
+        <section id="resume"><h2>Résumé</h2><Resume /></section>
+      </div>
+    </div>
+  </article>
+  <Contact />
+</Site>

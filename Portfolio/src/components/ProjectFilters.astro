@@ -1,0 +1,33 @@
+---
+import { categories } from '../data/portfolio';
+---
+<div class="filters" role="group" aria-label="Filter projects by category" hidden>
+  <button type="button" data-filter="" aria-pressed="true">All Projects</button>
+  {categories.map((category) => <button type="button" data-filter={category} aria-pressed="false">{category}</button>)}
+</div>
+<p role="status" class="sr-only muted mb-4" data-filter-status></p>
+<script>
+  const group = document.querySelector<HTMLElement>('.filters');
+  const projects = [...document.querySelectorAll<HTMLElement>('[data-project-categories]')];
+  const status = document.querySelector('[data-filter-status]');
+  if (group) {
+    group.hidden = false;
+    group.addEventListener('click', (event) => {
+      const button = event.target instanceof Element && event.target.closest<HTMLButtonElement>('button[data-filter]');
+      if (!button) return;
+      group.querySelectorAll('button').forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+      const filter = button.dataset.filter;
+      let visible = 0;
+      for (const project of projects) {
+        project.hidden = Boolean(filter && !project.dataset.projectCategories?.split('|').includes(filter));
+        if (!project.hidden) visible++;
+      }
+      if (status) {
+        status.classList.toggle('sr-only', visible > 0);
+        status.textContent = visible === 0
+          ? 'No projects in this category yet.'
+          : visible + (visible === 1 ? ' project shown' : ' projects shown');
+      }
+    });
+  }
+</script>

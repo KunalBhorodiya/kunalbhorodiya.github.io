@@ -1,0 +1,33 @@
+---
+import { ArrowUpRight } from '@lucide/astro';
+import type { CollectionEntry } from 'astro:content';
+import { asset, projectNumber } from '../data/projects';
+import Media from './Media.astro';
+import ProjectFilters from './ProjectFilters.astro';
+const entries = Astro.props.entries as CollectionEntry<'projects'>[];
+---
+<section id="projects" class="shell section" aria-labelledby="work-title">
+  <p class="eyebrow section-label">Portfolio</p>
+  <h2 id="work-title" class="section-title">Selected work<span>.</span></h2>
+  <ProjectFilters />
+  <div class="project-list">
+    {entries.map(({ data }) => {
+      const href = asset('/projects/' + data.slug + '/');
+      return <article class="project-row" data-project-categories={data.categories.join('|')} data-reveal>
+        <span class="project-number">{projectNumber(data.order)}</span>
+        <div class="project-thumbnail"><Media media={data.thumbnail} tone={data.order} sizes="(max-width: 700px) calc(100vw - 78px), min(45vw, 580px)" /></div>
+        <div class="project-copy">
+          <p class="eyebrow">{data.technologies.join(' / ')}</p>
+          <h3><a href={href}>{data.title}</a></h3>
+          <p>{data.description}</p>
+          <ul class="tags" role="list">
+            <li>{data.role || 'Role pending'}</li>
+            <li>{data.classification || 'Classification pending'}</li>
+            <li>{data.status || 'Status pending'}</li>
+          </ul>
+          <a class="text-link" href={href} aria-label={'View project: ' + data.title}>View Project <ArrowUpRight size={16} aria-hidden="true" /></a>
+        </div>
+      </article>;
+    })}
+  </div>
+</section>

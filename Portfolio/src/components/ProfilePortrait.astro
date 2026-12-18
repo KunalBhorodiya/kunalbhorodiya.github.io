@@ -1,0 +1,12 @@
+---
+import { profile } from '../data/portfolio';
+import { asset } from '../data/projects';
+
+const initials = profile.name.trim().split(/\s+/).map((part) => part[0]).join('');
+---
+{profile.photo
+  ? <img class="portrait" src={asset(profile.photo)} alt={`Portrait of ${profile.name}`} width="1254" height="1254" />
+  : <div class="portrait portrait-placeholder" role="img" aria-label="Profile photo placeholder">
+      <span>{initials}<span>.</span></span>
+      <small>Profile photo</small>
+    </div>}

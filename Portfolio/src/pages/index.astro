@@ -1,0 +1,21 @@
+---
+import Site from '../layouts/Site.astro';
+import Hero from '../components/Hero.astro';
+import Featured from '../components/Featured.astro';
+import ProjectShowcase from '../components/ProjectShowcase.astro';
+import Experience from '../components/Experience.astro';
+import Skills from '../components/Skills.astro';
+import Contact from '../components/Contact.astro';
+import { getProjects } from '../data/projects';
+
+const entries = await getProjects();
+const featured = entries.find(({ data }) => data.featured);
+---
+<Site image={featured?.data.thumbnail?.src}>
+  <Hero />
+  {featured && <Featured entry={featured} />}
+  <ProjectShowcase entries={entries} />
+  <Experience />
+  <Skills />
+  <Contact />
+</Site>

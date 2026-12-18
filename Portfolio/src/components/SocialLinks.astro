@@ -1,0 +1,16 @@
+---
+import { ArrowUpRight } from '@lucide/astro';
+import { profile } from '../data/portfolio';
+import { asset } from '../data/projects';
+interface Props {
+  labels?: string[];
+  showEmailAddress?: boolean;
+}
+const { labels, showEmailAddress = false } = Astro.props;
+const contacts = profile.contacts.filter(({ label }) => !labels || labels.includes(label));
+---
+<ul class="socials" role="list">
+  {contacts.map(({ label, href }) => <li>{href
+    ? <a href={asset(href)}>{showEmailAddress && href.startsWith('mailto:') ? href.slice('mailto:'.length) : label} <ArrowUpRight size={14} aria-hidden="true" /></a>
+    : <span title="Link pending">{label} <small>Pending</small></span>}</li>)}
+</ul>

@@ -1,0 +1,30 @@
+---
+import { ArrowDown, ArrowUpRight } from '@lucide/astro';
+import { profile } from '../data/portfolio';
+import { asset } from '../data/projects';
+import SocialLinks from './SocialLinks.astro';
+import Resume from './Resume.astro';
+import ProfilePortrait from './ProfilePortrait.astro';
+const [firstName, ...surname] = profile.name.split(' ');
+---
+<section class="shell hero" aria-labelledby="hero-title">
+  <div class="hero-profile">
+    <div>
+      <p class="eyebrow"><span class="signal"></span> {profile.heroLabel}{profile.specialties && <><span class="divider"> / </span>{profile.specialties}</>}</p>
+      <h1 id="hero-title">{firstName}<br />{surname.join(' ')}<span>.</span></h1>
+      {profile.location && <p class="muted">{profile.location}</p>}
+    </div>
+    <div class="hero-portrait"><ProfilePortrait /></div>
+  </div>
+  <div class="hero-bottom">
+    <div><h2>{profile.headline}</h2><SocialLinks labels={['Email', 'GitHub', 'LinkedIn']} /></div>
+    <div>
+      <p class="intro">{profile.introduction}</p>
+      <div class="flex flex-wrap gap-2">
+        <a class="button primary" href="#projects">Explore My Work <ArrowDown size={16} aria-hidden="true" /></a>
+        <a class="button" href={asset('/about/')}>About Me <ArrowUpRight size={16} aria-hidden="true" /></a>
+        <Resume />
+      </div>
+    </div>
+  </div>
+</section>

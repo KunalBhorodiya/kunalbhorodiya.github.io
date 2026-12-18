@@ -1,0 +1,11 @@
+---
+import Site from '../layouts/Site.astro';
+import { asset } from '../data/projects';
+---
+<Site title="Page not found" noIndex>
+  <section class="shell section">
+    <p class="eyebrow section-label">404</p>
+    <h1 class="section-title">Page not found<span>.</span></h1>
+    <a class="button primary" href={asset('/')}>Back to home</a>
+  </section>
+</Site>

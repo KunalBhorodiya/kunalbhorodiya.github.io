@@ -1,0 +1,11 @@
+---
+import Media from './Media.astro';
+interface Props {
+  images: NonNullable<import('astro:content').CollectionEntry<'projects'>['data']['screenshots']>;
+}
+const { images } = Astro.props;
+---
+{images.length > 0 && <section class="detail-section">
+  <h2>Screenshots</h2>
+  <div class="gallery">{images.map((image) => <figure><Media media={image} sizes="(max-width: 400px) calc(100vw - 36px), min(45vw, 410px)" /><figcaption>{image.alt}</figcaption></figure>)}</div>
+</section>}

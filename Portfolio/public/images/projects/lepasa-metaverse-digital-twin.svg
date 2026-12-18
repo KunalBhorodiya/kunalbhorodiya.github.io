@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Illustrative thumbnail for Lepasa Metaverse Digital Twin</title>
+  <desc id="desc">Abstract editorial artwork; not a screenshot of the project.</desc>
+  <defs><radialGradient id="glow"><stop stop-color="#8879a1" stop-opacity=".28"/><stop offset="1" stop-color="#8879a1" stop-opacity="0"/></radialGradient><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0v40" fill="none" stroke="#ffffff" stroke-opacity=".065"/></pattern></defs>
+  <rect width="1200" height="675" fill="#171715"/><rect width="1200" height="675" fill="url(#grid)"/><ellipse cx="795" cy="358" rx="445" ry="370" fill="url(#glow)"/>
+  <path d="M45 42h1110M45 633h1110" stroke="#6d665b" stroke-opacity=".65"/>
+  <g fill="none" stroke="#8879a1" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".85"><path d="M565 556V365l105-59v250m0-167 125-72v239m0-152 94-52v204m0-114 145-81v195M565 556h469"/><path d="m566 365 230-134 239 130M670 306V190l126-74 126 73v103"/></g>
+  <rect x="47" y="69" width="10" height="10" fill="#ffae64"/><text x="69" y="80" fill="#ffae64" font-family="Ubuntu,Arial,sans-serif" font-size="17" font-weight="700" letter-spacing="3">MULTIPLAYER / DIGITAL TWIN</text>
+  <text x="46" y="442" fill="#f3f1ec" font-family="Ubuntu,Arial,sans-serif" font-size="51" font-weight="700" letter-spacing="-2">Lepasa Metaverse</text>
+  <text x="46" y="503" fill="#f3f1ec" font-family="Ubuntu,Arial,sans-serif" font-size="51" font-weight="700" letter-spacing="-2">Digital Twin</text>
+  <text x="47" y="599" fill="#b9b6ad" font-family="Ubuntu,Arial,sans-serif" font-size="17" letter-spacing="2">ILLUSTRATIVE THUMBNAIL</text>
+</svg>
