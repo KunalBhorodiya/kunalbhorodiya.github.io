@@ -11,6 +11,6 @@ const contacts = profile.contacts.filter(({ label }) => !labels || labels.includ
 ---
 <ul class="socials" role="list">
   {contacts.map(({ label, href }) => <li>{href
-    ? <a href={asset(href)}>{showEmailAddress && href.startsWith('mailto:') ? href.slice('mailto:'.length) : label} <ArrowUpRight size={14} aria-hidden="true" /></a>
+    ? <a href={asset(href)} data-social={label}>{showEmailAddress && href.startsWith('mailto:') ? href.slice('mailto:'.length) : label} <ArrowUpRight size={14} aria-hidden="true" /></a>
     : <span title="Link pending">{label} <small>Pending</small></span>}</li>)}
 </ul>

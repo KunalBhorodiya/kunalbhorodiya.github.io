@@ -7,14 +7,14 @@ const { data } = Astro.props.entry as CollectionEntry<'projects'>;
 ---
 <section class="shell featured" aria-labelledby="featured-title">
   <p class="eyebrow section-label">Featured project</p>
-  <div class="feature-panel">
+  <div class="feature-panel" data-card={data.slug}>
     <Media media={data.thumbnail} priority tone={data.order} />
     <div class="feature-info">
       <div>
         <p class="eyebrow">{data.technologies.join(' / ')}</p>
         <h2 id="featured-title">{data.title}</h2>
         <p>{data.description}</p>
-        <p class="muted">{[data.company, data.role || 'Role details pending'].filter(Boolean).join(' Â· ')}</p>
+        <p class="muted">{[data.company, data.role || 'Role details pending'].filter(Boolean).join(' · ')}</p>
       </div>
       <a class="button primary" href={asset('/projects/' + data.slug + '/')}>View Project <ArrowUpRight size={16} aria-hidden="true" /></a>
     </div>

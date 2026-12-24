@@ -1,9 +1,10 @@
 ---
 import { categories } from '../data/portfolio';
+const available = Astro.props.available as string[];
 ---
 <div class="filters" role="group" aria-label="Filter projects by category" hidden>
   <button type="button" data-filter="" aria-pressed="true">All Projects</button>
-  {categories.map((category) => <button type="button" data-filter={category} aria-pressed="false">{category}</button>)}
+  {categories.filter(category => categories.indexOf(category) < 6 || available.includes(category)).map((category) => <button type="button" data-filter={category} aria-pressed="false">{category}</button>)}
 </div>
 <p role="status" class="sr-only muted mb-4" data-filter-status></p>
 <script>

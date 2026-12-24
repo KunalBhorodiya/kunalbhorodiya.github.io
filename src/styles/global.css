@@ -115,6 +115,17 @@ dd { color: var(--muted); margin: .3rem 0 0; }
 .skills-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 1.5rem; }
 .skill-group { border-top: 1px solid var(--line); padding: 1.2rem 0; }
 .skill-group h3 { font-size: 1.1rem; font-weight: 700; }
+#inquiry { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); max-width:42rem; gap:1rem; margin-top:2rem; text-align:left; }
+#inquiry .wide { grid-column:1/-1; }
+#inquiry label { font-size:.88rem; color:var(--muted); }
+#inquiry input, #inquiry textarea { display:block; width:100%; padding:.75rem; background:var(--bg); border:1px solid var(--line); color:var(--ink); margin-top:.35rem; }
+#analytics-choice { position:fixed; inset:auto 1rem 1rem auto; background:var(--panel); color:var(--ink); border:1px solid var(--line); padding:1.25rem; width:min(24rem,100% - 2rem); z-index:20; }
+#analytics-choice p { margin:.75rem 0; color:var(--muted); font-size:.88rem; }
+#analytics-choice button { margin-right:.5rem; }
+@media(max-width:560px) {
+  #inquiry { grid-template-columns:1fr; }
+  .site-footer { flex-wrap:wrap; padding-block:1rem; }
+}
 .contact { background: var(--panel); border-block: 1px solid var(--line); }
 .site-footer { display: flex; align-items: center; justify-content: space-between; gap: .75rem; min-height: 92px; color: var(--muted); font-size: .85rem; }
 .site-footer .brand { color: var(--ink); }

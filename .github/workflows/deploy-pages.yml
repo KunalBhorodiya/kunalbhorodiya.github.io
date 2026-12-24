@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '13,43 * * * *'
 
 permissions:
   contents: read
@@ -16,25 +18,46 @@ concurrency:
 
 jobs:
   build:
+    if: github.event_name != 'schedule' || vars.PORTFOLIO_CMS == 'true'
     runs-on: ubuntu-latest
+    outputs:
+      publish: ${{ steps.prepare.outputs.publish }}
+    env:
+      PUBLIC_SUPABASE_URL: ${{ vars.PUBLIC_SUPABASE_URL }}
+      PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ vars.PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
+      PORTFOLIO_CMS: ${{ vars.PORTFOLIO_CMS }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
           cache: npm
-      - run: npm ci
-      - run: npm run check
-      - run: npm run build
+      - id: prepare
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == "schedule" ]] && node scripts/unchanged.mjs; then
+            echo 'publish=false' >> "$GITHUB_OUTPUT"
+          else
+            echo 'publish=true' >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.prepare.outputs.publish == 'true'
+        run: npm ci
+      - if: steps.prepare.outputs.publish == 'true'
+        run: npm run prepare:projects
+      - if: steps.prepare.outputs.publish == 'true'
+        run: npm run check
+      - if: steps.prepare.outputs.publish == 'true'
+        run: npm exec -- astro build
         env:
           SITE_URL: https://kunalbhorodiya.github.io
           BASE_PATH: /
-      - uses: actions/upload-pages-artifact@v4
+      - if: steps.prepare.outputs.publish == 'true'
+        uses: actions/upload-pages-artifact@v4
         with:
           path: dist
 
   deploy:
     needs: build
+    if: needs.build.outputs.publish == 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

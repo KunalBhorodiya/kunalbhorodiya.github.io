@@ -8,9 +8,9 @@ export const profile = {
   headline: 'I build interactive worlds and immersive experiences.',
   introduction: 'I am an Unreal Engine developer with over four years of experience building multiplayer gameplay, VR applications, and real-time simulations for PC and XR. I work with C++ and Blueprints on networked gameplay, dedicated servers, AI behaviors, and runtime tools.',
   philosophy: 'I build reusable gameplay and simulation systems with clear component boundaries, so teams can extend them as requirements change.',
-  careerSummary: 'At KravisTech, I developed VR and gameplay systems. At Lepasa, I worked on multiplayer gameplay and digital twin experiences. My portfolio also includes VR training work at Rams Creative.',
+  careerSummary: 'I develop VR and gameplay systems at KravisTech. At Lepasa, I worked on multiplayer gameplay and digital twin experiences. My portfolio also includes VR training work at Rams Creative.',
   interests: 'Modular gameplay architecture, multiplayer interaction, runtime tools, and real-time training simulations.',
-  availability: 'Open to remote employment, job opportunities, freelance projects, and simulation development opportunities.',
+  availability: 'Open to remote employment, freelance projects and simulation development opportunities.',
   resume: '/resume/Kunal_Bhorodiya_Resume.pdf',
   // Save your photo in public/images/profile/ and enter its URL path here, e.g. '/images/profile/portrait.webp'.
   photo: '/images/profile/portrait.png',
@@ -22,7 +22,7 @@ export const profile = {
   ],
 };
 
-export const categories = ['Gameplay', 'VR & Simulation', 'Multiplayer', 'AI', 'Tools & Plugins', 'Algorithms'] as const;
+export const categories = ['Gameplay', 'VR & Simulation', 'Multiplayer', 'AI', 'Tools & Plugins', 'Algorithms', 'Unreal Engine', 'Unity', 'C++', 'Blueprints', 'Virtual Reality', 'Defence Simulation', 'Gameplay Programming', 'Tools Development', 'Personal Projects'] as const;
 
 interface Experience {
   company: string;
@@ -31,13 +31,14 @@ interface Experience {
   responsibilities?: string[];
   projects?: string[];
   technologies?: string[];
+  achievements?: string[];
 }
 
 export const experience: Experience[] = [
   {
     company: 'KravisTech',
     title: 'Unreal Engine Developer',
-    period: 'Sep 2025 – Aug 2026',
+    period: 'Sep 2025 – Present',
     responsibilities: [
       'Developed enemy AI and VR interaction systems',
       'Implemented gameplay mechanics in C++ and Blueprints',
@@ -60,20 +61,7 @@ export const experience: Experience[] = [
     projects: ['Lepasa Metaverse Digital Twin'],
     technologies: ['Unreal Engine', 'Dedicated Servers', 'Pixel Streaming', 'REST APIs'],
   },
-  {
-    company: 'Rams Creative',
-    title: 'Unity Developer – VR & Interactive Simulations',
-    period: '2021 – Jan 2022',
-    responsibilities: [
-      'Developed interactive VR training simulations using Unity and C#',
-      'Implemented VR object interactions, grabbing, and manipulation mechanics',
-      'Created scenario-based training workflows and interactive environments',
-      'Developed reusable components for simulation systems',
-      'Debugged gameplay mechanics and optimized VR performance',
-    ],
-    projects: ['VR Training Simulations', 'Interactive Learning Experiences', 'Virtual Equipment Interaction Systems'],
-    technologies: ['Unity 3D', 'C#', 'Virtual Reality', 'XR Interaction Toolkit', 'Physics', 'Animation', 'Git', 'Visual Studio'],
-  },
+  { company: 'Rams Creative', technologies: ['Unreal Engine', 'Blueprints', 'Virtual Reality'] },
 ];
 
 export const education = [

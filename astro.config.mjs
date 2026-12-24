@@ -11,7 +11,7 @@ export default defineConfig({
   },
 
   integrations: [
-    sitemap()
+    sitemap({ filter: (url) => !new URL(url).pathname.endsWith('/admin/') })
   ],
 
   vite: {

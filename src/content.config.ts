@@ -1,6 +1,10 @@
+import { existsSync, readFileSync } from 'node:fs';
+import { parseEnv } from 'node:util';
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { categories } from './data/portfolio';
+
+const cms = process.env.PORTFOLIO_CMS ?? (existsSync('.env') && parseEnv(readFileSync('.env', 'utf8')).PORTFOLIO_CMS);
 
 const media = z.object({
   src: z.string().min(1),
@@ -15,9 +19,13 @@ const media = z.object({
 
 export const collections = {
   projects: defineCollection({
-    loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
+    loader: glob({ pattern: '**/*.md', base: cms === 'true' ? './.portfolio-content' : './src/content/projects' }),
     schema: z.object({
-      title: z.string(),
+      title: z.string().min(1),
+      body: z.string().optional(),
+      platform: z.string().optional(),
+      engine: z.string().optional(),
+      demoUrl: z.string().url().regex(/^https:\/\//).optional(),
       slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
       order: z.number().int().positive(),
       description: z.string(),
@@ -43,7 +51,7 @@ export const collections = {
       diagram: media.optional(),
       challenges: z.string().optional(),
       optimization: z.string().optional(),
-      githubUrl: z.string().url().optional(),
+      githubUrl: z.string().url().regex(/^https:\/\//).optional(),
       downloadUrl: z.string().optional(),
     }),
   }),

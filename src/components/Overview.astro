@@ -1,0 +1,7 @@
+---
+const { body } = Astro.props as {body:string};
+---
+{body.split(/\n\s*\n/).map(paragraph => <p>{paragraph.split(/(\[[^\]]+\]\(https:\/\/[^\s)]+\))/g).map(part => {
+  const link = part.match(/^\[([^\]]+)\]\((https:\/\/[^\s)]+)\)$/);
+  return link ? <a href={link[2]}>{link[1]}</a> : part;
+})}</p>)}

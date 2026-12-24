@@ -1,0 +1,65 @@
+---
+import { LayoutDashboard, Users, ChartColumn, FileDown, Mail, Share2, FolderKanban, Table2, Settings, LogOut, Menu, RefreshCw } from '@lucide/astro'
+import { asset } from '../../data/projects'
+import { profile } from '../../data/portfolio'
+import '../../styles/global.css'
+import '../../styles/admin.css'
+
+const pages = [
+  ['overview','Dashboard',LayoutDashboard], ['traffic','Visitor Analytics',Users],
+  ['work','Project Analytics',ChartColumn], ['resume','Resume Analytics',FileDown],
+  ['inbox','Contact Messages',Mail], ['social','Social Media Analytics',Share2],
+  ['projects','Project Management',FolderKanban], ['export','Export Data',Table2],
+  ['settings','Settings',Settings],
+] as const
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow,noarchive" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Portfolio admin | {profile.name}</title>
+    <link rel="icon" href={asset('/favicon.svg')} />
+  </head>
+  <body class="admin">
+    <main id="gate">
+      <form id="login" class="surface">
+        <a class="eyebrow" href={asset('/')}>{profile.name}</a>
+        <h1>Portfolio admin<span>.</span></h1>
+        <label>Email<input type="email" name="email" autocomplete="username" required /></label>
+        <label>Password<input type="password" name="password" autocomplete="current-password" required /></label>
+        <button class="button primary" type="submit" disabled>Sign in</button>
+        <button class="text-link" type="button" id="forgot" disabled>Reset password</button>
+        <p role="status" id="login-status">Connecting…</p>
+      </form>
+    </main>
+    <div id="studio" hidden>
+      <aside id="rail">
+        <a href={asset('/')} class="brand">KB<span>.</span> <small>Portfolio</small></a>
+        <nav aria-label="Admin">
+          {pages.map(([id,label,Icon])=><button data-tab={id}><Icon size={18} aria-hidden="true" />{label}</button>)}
+        </nav>
+        <button id="logout"><LogOut size={18} aria-hidden="true" />Logout</button>
+      </aside>
+      <main id="workspace">
+        <header>
+          <button class="button" id="collapse" aria-label="Toggle sidebar" aria-controls="rail" aria-expanded="true"><Menu size={18}/></button>
+          <h1 id="heading" tabindex="-1">Dashboard</h1>
+          <button class="button" id="refresh" aria-label="Refresh"><RefreshCw size={17}/></button>
+        </header>
+        <form id="range">
+          <label>From<input name="from" type="date" required /></label>
+          <label>Through<input name="to" type="date" required /></label>
+          <label>Group by<select name="grain">{['Day','Week','Month','Year'].map(g=><option value={g.toLowerCase()}>{g}</option>)}</select></label>
+          <button class="button primary">Apply</button>
+          <small id="comparison"></small>
+        </form>
+        <div id="content"></div>
+      </main>
+    </div>
+    <p id="toast" role="status" hidden></p>
+    <script src="../../scripts/admin/index.ts"></script>
+  </body>
+</html>

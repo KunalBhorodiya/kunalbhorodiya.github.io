@@ -1,24 +1,15 @@
-# Dependencies
 node_modules/
-
-# Cache and local tools
 .npm-cache/
 .local-tools/
-
-# Build output
 dist/
 .astro/
-
-# Deployment
+.portfolio-content/
+public/media/
+public/cms-revision.txt
+supabase/.temp/
+supabase/.branches/
 .vercel/
-
-# Environment variables
 .env*
 !.env.example
-
-# Logs
-*.log
-
-# Operating system files
-.DS_Store
-Thumbs.db
+PP.png
+/Kunal_Bhorodiya_Resume.pdf

@@ -10,5 +10,15 @@ import SocialLinks from './SocialLinks.astro';
     <p class="intro">{profile.availability}</p>
     <SocialLinks showEmailAddress />
     <Resume />
+    <form id="inquiry" hidden>
+      <label>Name<input name="name" autocomplete="name" required maxlength="100" /></label>
+      <label>Email<input name="email" autocomplete="email" type="email" required maxlength="254" /></label>
+      <label>Company (optional)<input name="company" autocomplete="organization" maxlength="120" /></label>
+      <label>Subject<input name="subject" required maxlength="160" /></label>
+      <label class="wide">Message<textarea name="message" required minlength="10" maxlength="4000" rows="4"></textarea></label>
+      <label hidden>Website<input name="website" tabindex="-1" autocomplete="off" /></label>
+      <button class="button primary" type="submit">Send inquiry</button>
+      <p role="status" class="wide"></p>
+    </form>
   </div>
 </section>

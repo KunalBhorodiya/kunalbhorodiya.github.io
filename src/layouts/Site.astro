@@ -38,16 +38,26 @@ const links = [
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" hidden>Menu</button>
         <nav id="site-menu" aria-label="Main navigation">
           {links.map(([label, path]) => <a href={asset(path)} aria-current={!path.includes('#') && Astro.url.pathname === asset(path) ? 'page' : undefined}>{label}</a>)}
-          <a class="resume-nav" href={profile.resume ? asset(profile.resume) : asset('/about/#resume')}>Resume <ArrowUpRight size={14} aria-hidden="true" /></a>
+          <a class="resume-nav" href={profile.resume ? asset(profile.resume) : asset('/about/#resume')}>Résumé <ArrowUpRight size={14} aria-hidden="true" /></a>
         </nav>
       </div>
     </header>
     <main id="main" tabindex="-1"><slot /></main>
     <footer class="site-footer shell">
       <a class="brand" href={asset('/')} aria-label={'KB. — ' + profile.name + ', home'}>KB<span>.</span></a>
+      <button id="privacy" class="text-link" type="button" hidden>Analytics preferences</button>
       <small>{profile.name} · {profile.title}</small>
-      <a href="#main">Back to top</a>
+      <a href="#main">Back to top ↑</a>
     </footer>
+    <dialog id="analytics-choice" aria-labelledby="privacy-title">
+      <form method="dialog">
+        <strong id="privacy-title">Allow optional analytics?</strong>
+        <p>With your permission, this site stores a random browser ID for 90 days and measures pages, interactions, device type, referring domain and active time using Supabase. Change your choice in the footer.</p>
+        <button class="button" value="no">Decline</button>
+        <button class="button primary" value="yes">Allow analytics</button>
+      </form>
+    </dialog>
+    <script src="../scripts/public.ts"></script>
     <script>
       const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
       const menu = document.querySelector<HTMLElement>('#site-menu');

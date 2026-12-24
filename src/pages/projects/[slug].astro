@@ -1,4 +1,5 @@
 ---
+import Overview from '../../components/Overview.astro';
 import { render } from 'astro:content';
 import { ArrowLeft, ArrowUpRight } from '@lucide/astro';
 import Site from '../../layouts/Site.astro';
@@ -21,6 +22,8 @@ const metadata = {
   Role: data.role || 'Pending',
   Company: data.company,
   Duration: data.duration,
+  Platform: data.platform,
+  Engine: data.engine,
   Classification: data.classification,
   Status: data.status || 'Pending',
   Category: data.categories.join(', '),
@@ -34,7 +37,7 @@ const technicalSections = [
 ];
 ---
 <Site title={data.title} description={data.description} image={data.thumbnail?.src}>
-  <article class="shell section detail">
+  <article class="shell section detail" data-detail={data.slug}>
     <a class="text-link" href={asset('/#projects')}><ArrowLeft size={16} aria-hidden="true" /> Back to all projects</a>
     <p class="eyebrow section-label detail-number">Project {projectNumber(data.order)}</p>
     <h1 class="section-title">{data.title}<span>.</span></h1>
@@ -50,20 +53,21 @@ const technicalSections = [
           ? <iframe class="video" title={data.title + ' demonstration'} src={'https://www.youtube-nocookie.com/embed/' + data.video.youtubeId} loading="lazy" allowfullscreen></iframe>
           : <video class="video" controls preload="metadata" src={asset(data.video.src!)}>{data.video.captions && <track kind="captions" src={asset(data.video.captions)} srclang="en" label="English" />}</video>}
       </section>}
-      <section class="detail-section prose"><h2>Project overview</h2><Content /></section>
+      <section class="detail-section prose"><h2>Project overview</h2>{data.body !== undefined ? <Overview body={data.body} /> : <Content />}</section>
       {data.responsibilities.length > 0 && <section class="detail-section"><h2>My responsibilities</h2><ul>{data.responsibilities.map((item) => <li>{item}</li>)}</ul></section>}
       {data.features.length > 0 && <section class="detail-section"><h2>Core features</h2><ul>{data.features.map((item) => <li>{item}</li>)}</ul></section>}
       {technicalSections.map(([label, copy]) => copy && <section class="detail-section"><h2>{label}</h2><p>{copy}</p></section>)}
       {data.diagram && <section class="detail-section"><h2>Architecture diagram</h2><Media media={data.diagram} /></section>}
       <Gallery images={data.screenshots} />
-      {(data.githubUrl || data.downloadUrl) && <div class="flex flex-wrap gap-2">
+      {(data.githubUrl || data.downloadUrl || data.demoUrl) && <div class="flex flex-wrap gap-2">
+        {data.demoUrl && <a class="button" href={data.demoUrl}>Live demo <ArrowUpRight size={16} aria-hidden="true" /></a>}
         {data.githubUrl && <a class="button" href={data.githubUrl}>GitHub <ArrowUpRight size={16} aria-hidden="true" /></a>}
         {data.downloadUrl && <a class="button" href={asset(data.downloadUrl)}>Playable build <ArrowUpRight size={16} aria-hidden="true" /></a>}
       </div>}
     </div>
     <nav class="project-pagination" aria-label="Project navigation">
-      {previous && <a href={asset('/projects/' + previous.data.slug + '/')}><small>â† Previous project</small>{previous.data.title}</a>}
-      {next && <a href={asset('/projects/' + next.data.slug + '/')}><small>Next project â†’</small>{next.data.title}</a>}
+      {previous && <a href={asset('/projects/' + previous.data.slug + '/')}><small>&larr; Previous project</small>{previous.data.title}</a>}
+      {next && <a href={asset('/projects/' + next.data.slug + '/')}><small>Next project →</small>{next.data.title}</a>}
     </nav>
   </article>
 </Site>

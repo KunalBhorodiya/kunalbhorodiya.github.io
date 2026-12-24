@@ -9,11 +9,11 @@ const entries = Astro.props.entries as CollectionEntry<'projects'>[];
 <section id="projects" class="shell section" aria-labelledby="work-title">
   <p class="eyebrow section-label">Portfolio</p>
   <h2 id="work-title" class="section-title">Selected work<span>.</span></h2>
-  <ProjectFilters />
+  <ProjectFilters available={entries.flatMap(({data}) => data.categories)} />
   <div class="project-list">
     {entries.map(({ data }) => {
       const href = asset('/projects/' + data.slug + '/');
-      return <article class="project-row" data-project-categories={data.categories.join('|')} data-reveal>
+      return <article class="project-row" data-card={data.slug} data-project-categories={data.categories.join('|')} data-reveal>
         <span class="project-number">{projectNumber(data.order)}</span>
         <div class="project-thumbnail"><Media media={data.thumbnail} tone={data.order} sizes="(max-width: 700px) calc(100vw - 78px), min(45vw, 580px)" /></div>
         <div class="project-copy">

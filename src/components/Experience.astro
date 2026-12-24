@@ -13,7 +13,7 @@ import { experience } from '../data/portfolio';
         <dl>
           {([
             ['Responsibilities', item.responsibilities], ['Projects', item.projects],
-            ['Technologies', item.technologies],
+            ['Technologies', item.technologies], ['Achievements', item.achievements],
           ] as const).map(([label, values]) => <div><dt>{label}</dt><dd>{values?.join(' · ') || 'Pending'}</dd></div>)}
         </dl>
       </div>
