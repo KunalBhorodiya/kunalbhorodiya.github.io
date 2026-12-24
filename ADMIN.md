@@ -6,7 +6,7 @@ The public site and the /admin/ sign-in page are static. Only a verified Supabas
 
 1. In a fresh portfolio project apply the four SQL files in supabase/migrations in numeric order. Use the SQL editor or the Supabase CLI. The migrations create admin_users, projects, project_media, visitors, sessions, page_views, analytics_events, contact_messages, site_settings and request_limits. The resume_events and social_clicks views respect the underlying access policies. The private portfolio bucket exposes only files referenced by published projects.
 2. On Node 24 run `npm ci` and `node scripts/projects.mjs --seed`. Run the generated SQL in the portfolio SQL editor once. It imports the eight Markdown entries and skips existing slugs. Subsequent changes belong in Project Management.
-3. Disable public registration. Set the Auth site URL to the live origin and allow the exact /admin/ URL including the trailing slash for password recovery. Create the owner in Authentication, verify their email, and run the following with their Auth UUID.
+3. Check `supabase config diff --remote=<ref>` and run `supabase config push --remote=<ref>` to disable public registration and configure the site and password recovery URLs. Create the owner in Authentication, verify their email, and run the following with their Auth UUID.
 
 ```sql
 insert into public.admin_users(user_id) values ('<owner-uuid>') on conflict do nothing;

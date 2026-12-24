@@ -1,4 +1,13 @@
 project_id = "portfolio"
 
+[auth]
+site_url = "https://kunalbhorodiya.github.io/"
+additional_redirect_urls = ["https://kunalbhorodiya.github.io/admin/"]
+enable_signup = false
+enable_anonymous_sign_ins = false
+
+[auth.email]
+enabled = true
+
 [functions.portfolio]
 verify_jwt = false
