@@ -86,7 +86,9 @@ export async function report(tab:string,panel:HTMLElement,current:()=>boolean,ex
     groupBox.append(metric('Active in 5 min',summary.active),metric('Most viewed project',projects[0]?.views?String(projects[0].title):null))
     panel.append(groupBox,trafficPlot(),section('Top projects',table(projects.slice(0,5),{title:'Project',views:'Views',previous:'Prior views',clicks:'Clicks'})))
   } else if(tab==='traffic') {
-    const dimension=select(Object.fromEntries([...new Set(dimensions.map(r=>String(r.label)))].map(value=>[value,value])))
+    const priorDimension=document.querySelector<HTMLSelectElement>('#traffic-dimension')?.value
+    const dimension=select(Object.fromEntries([...new Set(dimensions.map(r=>String(r.label)))].map(value=>[value,value])),priorDimension)
+    dimension.id='traffic-dimension'
     const breakdown=group('stack')
     function draw(){
       const rows=dimensions.filter(row=>row.label===dimension.value)

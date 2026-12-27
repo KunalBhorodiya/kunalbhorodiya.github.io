@@ -18,6 +18,7 @@ let tab='overview'
 let generation=0
 let recovery=location.hash.includes('type=recovery')
 let debounce=0
+let poll=0
 let realtime:ReturnType<typeof db.channel>|undefined
 let userId=''
 let authorizing=''
@@ -40,7 +41,8 @@ document.addEventListener('keydown',event=>{
 function lock(message:string) {
   generation++
   clearTimeout(debounce)
-  debounce=0
+  clearInterval(poll)
+  debounce=poll=0
   userId=authorizing=''
   if (realtime) void db.removeChannel(realtime)
   realtime=undefined
@@ -52,8 +54,26 @@ function lock(message:string) {
   status.textContent=message
 }
 
+function scheduleRefresh(delay:number) {
+  if(!userId || document.hidden || debounce || ['projects','settings'].includes(tab)) return
+  debounce=window.setTimeout(()=>{
+    debounce=0
+    if(document.hidden || content.contains(document.activeElement) || content.querySelector('details[open]')) return
+    void refresh(true)
+  },delay)
+}
+
+// Realtime messages can arrive while this tab is hidden or disconnected.
+document.addEventListener('visibilitychange',()=>{
+  if(!document.hidden) scheduleRefresh(0)
+})
+window.addEventListener('focus',()=>scheduleRefresh(0))
+window.addEventListener('online',()=>scheduleRefresh(0))
+
 async function refresh(silent=false) {
   if (!userId) return
+  clearTimeout(debounce)
+  debounce=0
   const current=++generation
   const panel=el('div','','stack')
   if(!silent) {
@@ -119,13 +139,13 @@ async function authorize(id:string) {
   if(recovery) toast('Set your new password in Settings.')
   recovery=false
   realtime=db.channel('updates-'+crypto.randomUUID()).on('postgres_changes',{event:'UPDATE',schema:'public',table:'site_settings'},()=>{
-    if(debounce) return
-    debounce=window.setTimeout(()=>{
-      debounce=0
-      if(document.hidden || ['projects','settings'].includes(tab) || content.contains(document.activeElement) || content.querySelector('details[open]')) return
-      void refresh(true)
-    },5000)
+    scheduleRefresh(1500)
   }).subscribe()
+  // Expire the five-minute active count even when no new visitors arrive.
+  clearInterval(poll)
+  poll=window.setInterval(()=>{
+    if(tab==='overview' || tab==='traffic') scheduleRefresh(0)
+  },30_000)
 }
 async function authenticate() {
   if(!backend) {
