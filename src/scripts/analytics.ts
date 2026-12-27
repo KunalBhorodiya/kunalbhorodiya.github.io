@@ -63,7 +63,7 @@ function flush() {
   const events = pending.splice(0,24)
   lastSent = Date.now()
   const payload = { ...environment(), visitor,session,page,events,project:detail,
-    path: location.pathname,seconds:Math.min(86400,Math.floor(elapsed/1000)),depth }
+    path: location.pathname.replace(/\/index\.html$/, '/'),seconds:Math.min(86400,Math.floor(elapsed/1000)),depth }
   void submit(payload).catch(() => {
     if (session === payload.session && pending.length < 24) pending.unshift(...events)
   })

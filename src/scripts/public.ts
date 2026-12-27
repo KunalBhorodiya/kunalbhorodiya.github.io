@@ -33,7 +33,11 @@ if (backend && privacy && dialog) {
     dialog.showModal()
   }
   const blocked = navigator.doNotTrack === '1' || (navigator as Navigator & {globalPrivacyControl?:boolean}).globalPrivacyControl
-  const start = () => import('./analytics').then(m => m.start()).catch(() => {})
+  const start = () => import('./analytics').then(m => {
+    // Tabs sharing a consent decision must reuse the first visitor and session IDs.
+    if (navigator.locks) return navigator.locks.request('portfolio-analytics', () => m.start())
+    m.start()
+  }).catch(() => {})
   try {
     if (blocked) {
       privacy.textContent = 'Analytics disabled by browser'
@@ -41,6 +45,12 @@ if (backend && privacy && dialog) {
     } else {
       if (localStorage.getItem('analytics-choice') === 'yes') void start()
       if (!localStorage.getItem('analytics-choice') && !localStorage.getItem('portfolio-admin')) dialog.show()
+      window.addEventListener('storage', event => {
+        if (event.key !== 'analytics-choice' || !event.newValue) return
+        dialog.returnValue = ''
+        if (dialog.open) dialog.close()
+        if (event.newValue === 'yes') void start()
+      })
       dialog.onclose = () => {
         if (!['yes','no'].includes(dialog.returnValue)) return
         localStorage.setItem('analytics-choice', dialog.returnValue)

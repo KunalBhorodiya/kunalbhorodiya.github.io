@@ -77,6 +77,10 @@ export async function report(tab:string,panel:HTMLElement,current:()=>boolean,ex
   const cards=(keys:string)=>group('cards',...keys.split(' ').map(key=>metric(labels[key],summary[key],old.summary[key])))
   const trafficPlot=()=>plot('Traffic',traffic,'period',{visitors:'Visitors',views:'Views',returning_visitors:'Returning visitors'})
   const projectPlot=()=>plot('Project comparison',projects,'title',{views:'Views',previous:'Prior views',clicks:'Clicks'})
+  if (tab==='overview' || tab==='traffic') {
+    const updated = new Date().toLocaleTimeString('en-IN',{timeZone:'Asia/Kolkata',hour12:false})
+    panel.append(el('small','Updated '+updated+' IST. Visits count only after visitors allow analytics. Signed-in admins are excluded. Inquiries count even when analytics is declined.'))
+  }
   if(tab==='overview') {
     const groupBox=cards('visits visitors views projects downloads inquiries github linkedin duration returning_visitors')
     for(const [key,title] of Object.entries({today:'Today',yesterday:'Yesterday',week:'Last 7 days',month:'Last 30 days'})) {
