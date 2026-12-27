@@ -38,7 +38,6 @@ for (const [slug, line1, line2, category, color, motif] of projects) {
   <rect x="47" y="69" width="10" height="10" fill="#ffae64"/><text x="69" y="80" fill="#ffae64" font-family="Ubuntu,Arial,sans-serif" font-size="17" font-weight="700" letter-spacing="3">${escape(category)}</text>
   <text x="46" y="442" fill="#f3f1ec" font-family="Ubuntu,Arial,sans-serif" font-size="51" font-weight="700" letter-spacing="-2">${escape(line1)}</text>
   <text x="46" y="503" fill="#f3f1ec" font-family="Ubuntu,Arial,sans-serif" font-size="51" font-weight="700" letter-spacing="-2">${escape(line2)}</text>
-  <text x="47" y="599" fill="#b9b6ad" font-family="Ubuntu,Arial,sans-serif" font-size="17" letter-spacing="2">ILLUSTRATIVE THUMBNAIL</text>
 </svg>`;
   await writeFile(new URL(`${slug}.svg`, output), svg);
 }
